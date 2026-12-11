@@ -28,7 +28,14 @@ export default function LoginPage() {
     setBusy(true); setMsg(null);
     const { error } = await createClient().auth.signInWithPassword({ email, password: pw });
     setBusy(false);
-    if (error) return setMsg({ kind: 'err', text: 'E-mail ou senha incorretos.' });
+    if (error) {
+      const text =
+        error.code === 'invalid_credentials' ? 'E-mail ou senha incorretos.'
+        : error.code === 'email_not_confirmed' ? 'E-mail ainda não confirmado. Confirme o usuário no Supabase (Authentication > Users).'
+        : /api key/i.test(error.message) ? 'Chave do Supabase inválida. Confira NEXT_PUBLIC_SUPABASE_ANON_KEY na Vercel.'
+        : `Não foi possível entrar: ${error.message}`;
+      return setMsg({ kind: 'err', text });
+    }
     router.replace('/login/mfa');
   }
 
