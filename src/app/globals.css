@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens Sálvia — gerados a partir do design system. */
+:root {
+  --bg: #f6f7f5; --surface: #ffffff; --surface-muted: #edf1ee;
+  --border: #d5ddd7; --border-strong: #8a978f;
+  --ink: #1b2420; --ink-muted: #55615a;
+  --primary: #3b6a50; --on-primary: #ffffff; --primary-soft: #e2ece5; --primary-ink: #2b4f3b;
+  --accent: #c2560f; --accent-soft: #fbe8da; --accent-ink: #8f3e08;
+  --success: #2e7346; --warning: #93590a; --danger: #b13a2a; --info: #2c628c;
+  --font-sans: 'Manrope';
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #111613; --surface: #19201c; --surface-muted: #222a25;
+    --border: #334038; --border-strong: #7d8a82;
+    --ink: #e7ede9; --ink-muted: #a2afa7;
+    --primary: #8ec2a1; --on-primary: #0f1f16;
+    --primary-soft: #1f3328; --primary-ink: #b5dcc2;
+    --accent: #f39a52; --accent-soft: #3a2717; --accent-ink: #f6b47c;
+    --success: #6fc48c; --warning: #e6ab4f; --danger: #f08a78; --info: #82b6df;
+    color-scheme: dark;
+  }
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans), Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+@layer components {
+  .card { @apply rounded-lg border border-surface-muted bg-surface p-4 shadow-card; }
+  .card-inner { @apply rounded-md border border-surface-muted bg-bg; }
+  .lift { transition: transform .22s ease, box-shadow .22s ease; }
+  .lift:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(27,36,32,.04), 0 12px 28px rgba(27,36,32,.07); }
+  .tap { transition: transform .15s ease, filter .15s ease; }
+  .tap:hover { filter: brightness(1.04); }
+  .tap:active { transform: scale(.97); }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[.04em] text-ink-muted; }
+  .field { @apply min-h-[44px] w-full rounded-md border border-border-strong bg-surface px-3 text-[15px] text-ink outline-none transition focus:border-primary focus:shadow-[0_0_0_3px_rgba(59,106,80,.18)]; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
